@@ -1,0 +1,98 @@
+/* 要素の幅に余白と枠線を含めます。 */
+* {
+  box-sizing: border-box;
+}
+
+/* ページを中央に配置します。 */
+body {
+  max-width: 70rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+  font-family: system-ui, sans-serif;
+}
+
+/* 見出しの余白を整えます。 */
+h1 { margin: 0 0 1.25rem; }
+h2 { margin-top: 0; }
+
+/* 左にメニュー、右に設定欄を並べます。 */
+.layout {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+/* メニューボタンを縦に並べます。 */
+nav {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  padding-right: 1rem;
+  border-right: 1px solid #8886;
+}
+
+/* フォームの文字をページ全体に合わせます。 */
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+/* メニューボタンの通常時と選択時の見た目です。 */
+nav button {
+  padding: .5rem;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+}
+
+nav button[aria-pressed="true"] {
+  border-color: #3976d0;
+  background: #3976d020;
+}
+
+/* 入力欄の間隔と幅を調整します。 */
+label { display: block; margin: .75rem 0; }
+input[type="text"] { max-width: 100%; }
+input[type="number"] { width: 5rem; }
+input[type="color"] { vertical-align: middle; }
+
+/* プレビュー枠の背景です。ダウンロードするHTMLには適用されません。 */
+iframe {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  border: 0;
+  background: #20242b;
+}
+
+#label-preview { background: #525965; }
+.hint { font-size: .9rem; }
+
+/* ダウンロード後に表示するコピー用の欄です。 */
+#save-panel {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #8886;
+}
+
+#html-source {
+  width: 100%;
+  resize: vertical;
+}
+
+/* 狭い画面では、メニューを設定欄の上に横並びで表示します。 */
+@media (max-width: 38rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 0 .6rem;
+    border-right: 0;
+    border-bottom: 1px solid #8886;
+  }
+
+  nav button { text-align: center; }
+}

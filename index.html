@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ObsAssetsMaker</title>
+
+  <!-- 見た目は style.css、動作は script.js で指定します。 -->
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>ObsAssetsMaker β版</h1>
+</header>
+
+<div class="layout">
+  <!-- aria-controls は、各ボタンが表示する設定欄のIDです。 -->
+  <nav aria-label="表示する種類">
+    <button type="button" aria-pressed="true" aria-controls="panel-clock">時計</button>
+    <button type="button" aria-pressed="false" aria-controls="panel-date">日にち</button>
+    <button type="button" aria-pressed="false" aria-controls="panel-ui">UI</button>
+  </nav>
+
+  <main>
+    <!-- 時計：最初に表示する設定欄です。 -->
+    <section id="panel-clock" aria-labelledby="title-clock">
+      <h2 id="title-clock">時計</h2>
+
+      <label>時刻の前に付ける文字
+        <input id="clock-prefix" type="text" maxlength="80" placeholder="現在時刻：">
+      </label>
+      <label>文字サイズ（px）
+        <input id="clock-size" type="number" min="8" max="300" value="48">
+      </label>
+      <label>文字色
+        <input id="clock-color" type="color" value="#ffffff">
+      </label>
+      <label>秒の表示
+        <select id="clock-seconds">
+          <option value="show">秒あり</option>
+          <option value="hide">秒なし</option>
+        </select>
+      </label>
+      <label>時間表記
+        <select id="clock-format">
+          <option value="24">24時間</option>
+          <option value="12">12時間（AM / PM）</option>
+        </select>
+      </label>
+
+      <button id="download-clock" type="button">時計HTMLをダウンロード</button>
+      <h3>プレビュー</h3>
+      <!-- 時計を動かすため、プレビュー枠内のスクリプト実行を許可します。 -->
+      <iframe id="clock-preview" title="時計のプレビュー" sandbox="allow-scripts"></iframe>
+      <p class="hint">出力する時計の背景は透明です。</p>
+    </section>
+
+    <!-- 日にち：タブが選ばれるまで非表示です。 -->
+    <section id="panel-date" aria-labelledby="title-date" hidden>
+      <h2 id="title-date">日にち</h2>
+
+      <label>日付の前に付ける文字
+        <input id="date-prefix" type="text" maxlength="80" placeholder="今日は">
+      </label>
+      <label>文字サイズ（px）
+        <input id="date-size" type="number" min="8" max="300" value="48">
+      </label>
+      <label>文字色
+        <input id="date-color" type="color" value="#ffffff">
+      </label>
+      <label>
+        <input id="date-weekday" type="checkbox" checked> 曜日を表示する
+      </label>
+
+      <button id="download-date" type="button">日にちHTMLをダウンロード</button>
+      <h3>プレビュー</h3>
+      <iframe id="date-preview" title="日にちのプレビュー" sandbox="allow-scripts"></iframe>
+      <p class="hint">OBSを動かす端末のローカル日付を表示します。背景は透明です。</p>
+    </section>
+
+    <!-- UI：配信画面に置くメッセージラベルを設定します。 -->
+    <section id="panel-ui" aria-labelledby="title-ui" hidden>
+      <h2 id="title-ui">UI</h2>
+      <p>配信画面に置くメッセージラベルを作れます。</p>
+
+      <label>表示テキスト
+        <input id="label-text" type="text" maxlength="120" value="ただいま準備中">
+      </label>
+      <label>文字サイズ（px）
+        <input id="label-size" type="number" min="8" max="300" value="32">
+      </label>
+      <label>文字色
+        <input id="label-color" type="color" value="#ffffff">
+      </label>
+      <label>ラベルの背景色
+        <input id="label-background" type="color" value="#20242b">
+      </label>
+
+      <button id="download-label" type="button">UIのHTMLをダウンロード</button>
+      <h3>プレビュー</h3>
+      <!-- 静止ラベルにはスクリプトが不要です。 -->
+      <iframe id="label-preview" title="配信用ラベルのプレビュー" sandbox></iframe>
+      <p class="hint">出力するHTMLでは、ラベルの外側が透明です。</p>
+    </section>
+  </main>
+</div>
+
+<!-- ファイルをダウンロードできない場合は、ここから手動でコピーできます。 -->
+<section id="save-panel" aria-labelledby="save-title" hidden>
+  <h2 id="save-title">出力したHTML</h2>
+  <p id="save-help"></p>
+  <button id="copy-html" type="button">HTMLをコピー</button>
+  <p id="copy-status" role="status"></p>
+  <textarea
+    id="html-source"
+    aria-label="出力したHTMLの内容"
+    rows="10"
+    readonly
+    spellcheck="false"
+  ></textarea>
+</section>
+</body>
+</html>
